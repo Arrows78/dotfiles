@@ -142,6 +142,14 @@ if [ ! -e "$target" ]; then
   symlink "$CURRENT_DIR/ssh/sshconfig" "$target"
 fi
 
+# Symlink specific pro/internal SSH config (gitignored — recreate ssh/sshconfig-pro by hand on a fresh machine)
+target="$HOME_DIR/.ssh/config-pro"
+
+if [ ! -e "$target" ]; then
+  backup "$target"
+  symlink "$CURRENT_DIR/ssh/sshconfig-pro" "$target"
+fi
+
 if [ ! -e "$SSH_KEY" ]; then
   echo "Type in your email address for the SSH key: "
   read -r GIT_EMAIL

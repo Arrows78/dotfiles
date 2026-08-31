@@ -28,7 +28,6 @@ brew upgrade
 #############################################################
 # CLI Tools
 #############################################################
-brew install 'anomalyco/tap/opencode'   # OpenCode AI coding assistant
 brew install 'asciiquarium'             # Aquarium animation in the terminal (fun)
 brew install 'bat'                      # cat with syntax highlighting and Git integration
 brew install 'cmatrix'                  # Matrix-style terminal animation
@@ -42,6 +41,7 @@ brew install 'markdownlint-cli2'        # Markdown linter for consistent documen
 brew install 'mas'                      # CLI for the Mac App Store (used below)
 brew install 'node'                     # Node.js runtime and npm package manager
 brew install 'ollama'                   # Local AI chatbot server
+brew install 'opencode'                 # OpenCode AI coding assistant
 brew install 'shellcheck'               # Static analysis / linter for shell scripts
 brew install 'shfmt'                    # Shell script formatter
 brew install 'sl'                       # Steam Locomotive animation
@@ -86,6 +86,7 @@ brew install --cask 'ngrok'
 brew install --cask 'notion'
 brew install --cask 'notion-calendar'
 brew install --cask 'onyx'
+brew install --cask 'opencode-desktop'
 brew install --cask 'openvpn-connect'
 brew install --cask 'postman'
 brew install --cask 'raycast'

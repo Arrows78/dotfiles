@@ -24,3 +24,9 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# Specific pro/internal SSH config (contains internal hostnames/IPs, never public)
+ssh/sshconfig-pro
+
+# Secrets & tokens loaded by zshrc — never public
+zshrc.secrets

@@ -6,6 +6,10 @@ brew "asciiquarium"
 brew "bat"
 # Console Matrix
 brew "cmatrix"
+# Powerful, clean, object-oriented scripting language
+brew "ruby"
+# Dependency manager for Cocoa projects
+brew "cocoapods"
 # Securely send things from one computer to another
 brew "croc"
 # Banner-like program prints strings as ASCII art
@@ -22,8 +26,12 @@ brew "git"
 brew "glab"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
+# Install and debug iPhone apps from the command-line
+brew "ios-deploy"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
+# Library to communicate with iOS devices natively
+brew "libimobiledevice"
 # Library to render SVG files using Cairo
 brew "librsvg"
 # Mac App Store command-line interface
@@ -36,8 +44,8 @@ brew "ollama"
 brew "pipx"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
-# Fast, disk space efficient package manager
-brew "pnpm"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
 # Python version management
 brew "pyenv"
 # Pyenv plugin to manage virtualenv
@@ -48,8 +56,6 @@ brew "pygments"
 brew "ruby-build"
 # Ruby version manager
 brew "rbenv"
-# Powerful, clean, object-oriented scripting language
-brew "ruby"
 # Extremely fast Python linter, written in Rust
 brew "ruff"
 # Table Maker for Modern C++
@@ -62,14 +68,16 @@ brew "toilet"
 brew "tree"
 # Internet file retriever
 brew "wget"
+# Generate your Xcode project from a spec file and your folder structure
+brew "xcodegen"
 # JavaScript package manager
 brew "yarn"
 # UNIX shell (command interpreter)
 brew "zsh"
 # The AI coding agent built for the terminal.
-brew "anomalyco/tap/opencode"
+brew "anomalyco/tap/opencode", trusted: true
 # A CLI for configuring 'Night Shift' on macOS 🌕🌖🌗🌘🌑
-brew "smudge/smudge/nightlight"
+brew "smudge/smudge/nightlight", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # View, create, manipulate, print and manage files in Portable Document Format
@@ -82,6 +90,8 @@ cask "alt-tab"
 cask "appcleaner"
 # Desktop password and login vault
 cask "bitwarden"
+# Open source IDE for exploring and testing APIs
+cask "bruno"
 # OpenAI's official ChatGPT desktop app
 cask "chatgpt"
 # Anthropic's official Claude AI desktop app
@@ -92,8 +102,12 @@ cask "claude-code"
 cask "clop"
 # Ghostty-based terminal with vertical tabs and notifications for AI coding agents
 cask "cmux"
+# OpenAI's Codex desktop app for managing coding agents
+cask "codex-app"
 # Write, edit, and chat about your code with AI
 cask "cursor"
+# Universal database tool and SQL client
+cask "dbeaver-community"
 # Drivers for DisplayLink docks, adapters and monitors
 cask "displaylink"
 # Collaborative team software
@@ -103,8 +117,6 @@ cask "firefox"
 # Screen colour temperature controller
 cask "flux-app"
 cask "font-lato"
-cask "font-open-sans"
-cask "font-roboto"
 # GIT client
 cask "fork"
 # Desktop client for GitHub repositories
@@ -139,6 +151,8 @@ cask "notion"
 cask "notion-calendar"
 # Email client integrated with Notion workspace
 cask "notion-mail"
+# AI coding agent desktop client
+cask "opencode-desktop"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Collaboration platform for API development
@@ -175,8 +189,10 @@ mas "iMovie", id: 408981434
 mas "Keynote", id: 409183694
 mas "Numbers", id: 409203825
 mas "Pages", id: 409201541
+mas "Xcode", id: 497799835
 vscode "anthropic.claude-code"
 vscode "anysphere.cursorpyright"
+vscode "anysphere.remote-containers"
 vscode "anysphere.remote-ssh"
 vscode "bierner.markdown-mermaid"
 vscode "dbaeumer.vscode-eslint"
@@ -187,3 +203,11 @@ vscode "ms-python.python"
 vscode "openai.chatgpt"
 vscode "shd101wyy.markdown-preview-enhanced"
 vscode "yzhang.markdown-all-in-one"
+cargo "cargo-llvm-cov"
+cargo "tauri-driver"
+npm "@raycast/api"
+npm "ccusage"
+npm "dev-browser"
+npm "pnpm"
+npm "ts-node"
+npm "typescript"

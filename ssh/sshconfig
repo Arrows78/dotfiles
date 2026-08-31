@@ -1,19 +1,21 @@
-# GitHub - Personal account
-Host github-perso
+# Common settings for all hosts
+Host *
+  AddKeysToAgent yes
+  UseKeychain yes
+  PreferredAuthentications publickey
+  Compression yes
+
+# Specific Pro/internal hosts (gitignored - never public, cf. ssh/sshconfig-pro for more details)
+Include config-pro
+
+# GitHub - Personal account (default)
+Host github
     HostName github.com
     User git
     IdentityFile ~/.ssh/id_ed25519
-    AddKeysToAgent yes
-    UseKeychain yes
-    PreferredAuthentications publickey
-    Compression yes
 
 # GitHub - Professional account
 Host github-pro
     HostName github.com
     User git
     IdentityFile ~/.ssh/id_ed25519_pro
-    AddKeysToAgent yes
-    UseKeychain yes
-    PreferredAuthentications publickey
-    Compression yes

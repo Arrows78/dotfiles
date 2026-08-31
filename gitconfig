@@ -57,3 +57,10 @@
 [user]
   email = thomas.jost78@gmail.com
   name = Thomas Jost
+  signingkey = /Users/thomasjost/.ssh/id_ed25519.pub
+
+[gpg]
+  format = ssh
+
+[commit]
+  gpgsign = true

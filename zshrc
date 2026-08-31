@@ -75,3 +75,8 @@ setopt HIST_IGNORE_ALL_DUPS
 
 # Add my dotfiles folder
 export DOTFILES=~/Documents/Labs/dotfiles
+export RAYCAST=~/Documents/Labs/Raycast
+
+# Secrets & tokens (never committed — recreate ~/.zshrc.secrets by hand on a fresh machine)
+[[ -f "$HOME/.zshrc.secrets" ]] && source "$HOME/.zshrc.secrets"
+
