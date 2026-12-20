@@ -4,7 +4,24 @@ const { spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const repoRoot = path.resolve(__dirname, "..");
+const os = require("node:os");
+let repoRoot = path.resolve(__dirname, "..");
+
+// Under npx the package lives in a temporary cache: symlinks must never point
+// there. Clone (or update) a stable checkout and run from it instead.
+const stableRoot = path.join(os.homedir(), ".dotfiles");
+if (repoRoot.includes("_npx") || !fs.existsSync(path.join(repoRoot, ".git"))) {
+  const remote = "https://github.com/Arrows78/dotfiles.git";
+  const git = (...a) => spawnSync("git", a, { stdio: "inherit" });
+  const result = fs.existsSync(path.join(stableRoot, ".git"))
+    ? git("-C", stableRoot, "pull", "--ff-only")
+    : git("clone", remote, stableRoot);
+  if (result.status !== 0) {
+    console.error(`Could not clone or update ${stableRoot}`);
+    process.exit(1);
+  }
+  repoRoot = stableRoot;
+}
 const args = process.argv.slice(2);
 const command = args[0] || "full";
 

@@ -1,6 +1,54 @@
 #!/bin/zsh
 
 #############################################################
+# Pre-commit hook: Secret scan (gitleaks)
+#############################################################
+#
+# This pre-commit hook scans the staged changes with gitleaks
+# and aborts the commit when a secret (token, key, password...)
+# is detected, so that nothing private ever reaches the git
+# history. The detected value is masked in the output.
+#
+# If gitleaks is not installed, a warning is displayed and the
+# scan is skipped, so a fresh machine can still commit:
+# brew install gitleaks
+#
+#############################################################
+
+if command -v gitleaks >/dev/null; then
+    # 'gitleaks git' replaces the deprecated 'gitleaks protect' (v8.19+)
+    if gitleaks git --help >/dev/null 2>&1; then
+        gitleaks git --pre-commit --staged --redact --no-banner
+    else
+        gitleaks protect --staged --redact --no-banner
+    fi || {
+        echo "Error: gitleaks found a potential secret. Commit aborted."
+        exit 1
+    }
+else
+    echo "Warning: gitleaks not installed, skipping secret scan (brew install gitleaks)"
+fi
+
+#############################################################
+# Pre-commit hook: Shell syntax check
+#############################################################
+#
+# This pre-commit hook checks the syntax of every shell script
+# (*.sh) staged for commit with the command:
+# zsh -n <file>
+# The commit is aborted if a script contains a syntax error,
+# so that a broken installer is never committed.
+#
+#############################################################
+
+for file in ${(f)"$(git diff --cached --name-only --diff-filter=ACM)"}; do
+    if [[ "$file" == *.sh ]] && ! zsh -n "$file"; then
+        echo "Error: Syntax error in ${file}. Commit aborted."
+        exit 1
+    fi
+done
+
+#############################################################
 # Pre-commit hook: Brewfile updater
 #############################################################
 #
@@ -8,10 +56,15 @@
 # with updates to 'brew.sh'. When changes are detected in the
 # 'brew.sh' file staged for commit, the script regenerates the
 # 'Brewfile' using the command:
-# brew bundle dump --describe --file=Brewfile --force
+# brew bundle dump --file=Brewfile --force
 # The regenerated 'Brewfile' is then automatically added to the
 # commit. This guarantees that changes to Homebrew scripts are
 # always accompanied by an up-to-date Brewfile in the repository.
+#
+# Once generated, the script also lists (as a warning only) the
+# entries found in the Brewfile but not declared in 'brew.sh'.
+# The dump reflects the whole machine, so this helps to spot
+# work-only tools before they end up in a public repository.
 #
 #############################################################
 
@@ -22,11 +75,21 @@ if git diff --cached --name-only | grep -q "^${TARGET_FILE}$"; then
     echo "Detected changes in ${TARGET_FILE}. Generating Brewfile..."
 
     # Generate the Brewfile
-    if brew bundle dump --describe --file=Brewfile --force; then
+    if brew bundle dump --file=Brewfile --force; then
         echo "Brewfile generated successfully. Adding to staging area..."
         git add Brewfile
     else
         echo "Error: Failed to generate Brewfile."
         exit 1
+    fi
+
+    # Warn about entries that are not declared in brew.sh (non blocking)
+    declared=$(grep -oE "^brew install (--cask )?'[^']+'" "$TARGET_FILE" | sed -E "s/.*'(.*)'/\1/; s#.*/##" | sort -u)
+    dumped=$(grep -E '^(brew|cask) "' Brewfile | sed -E 's/^[a-z]+ "([^"]+)".*/\1/; s#.*/##' | sort -u)
+    extra=$(comm -13 <(echo "$declared") <(echo "$dumped") | tr '\n' ' ')
+
+    if [[ -n "${extra// /}" ]]; then
+        echo "Warning: in the Brewfile but not in ${TARGET_FILE} (may be work-only):"
+        echo "  ${extra}"
     fi
 fi

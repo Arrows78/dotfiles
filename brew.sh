@@ -32,16 +32,29 @@ brew install 'asciiquarium'             # Aquarium animation in the terminal (fu
 brew install 'bat'                      # cat with syntax highlighting and Git integration
 brew install 'cmatrix'                  # Matrix-style terminal animation
 brew install 'cmux'                     # Multi-connection proxy
+brew install 'direnv'                   # Per-directory environment variables (replaces secrets in shell)
+brew install 'fd'                       # Fast, friendly alternative to find
 brew install 'figlet'                   # Generate large ASCII art text banners
+brew install 'fzf'                      # Fuzzy finder for files, history, branches
+brew install 'ggshield'                 # GitGuardian scanner for secrets and sensitive data in code
 brew install 'gh'                       # GitHub CLI — manage PRs, issues, repos from the terminal
 brew install 'git'                      # Version control (always keep up-to-date)
+brew install 'git-delta'                # Better diffs for git
+brew install 'git-filter-repo'          # Quickly rewrite git repository history (purge secrets)
+brew install 'git-lfs'                  # Git Large File Storage (required by the lfs filter in gitconfig)
+brew install 'gitleaks'                 # Secret scanner used by the pre-commit hook
 brew install 'imagemagick'              # CLI image conversion and manipulation
+brew install 'jpegoptim'                # Optimize and compress JPEG files
 brew install 'jq'                       # Parse and transform JSON from the command line
 brew install 'markdownlint-cli2'        # Markdown linter for consistent documentation style
 brew install 'mas'                      # CLI for the Mac App Store (used below)
+brew install 'mise'                     # One version manager for node, ruby, python...
 brew install 'node'                     # Node.js runtime and npm package manager
 brew install 'ollama'                   # Local AI chatbot server
 brew install 'opencode'                 # OpenCode AI coding assistant
+brew install 'oxipng'                   # Multithreaded PNG optimizer written in Rust
+brew install 'pngquant'                 # Lossy PNG compression
+brew install 'ripgrep'                  # Fast recursive grep
 brew install 'shellcheck'               # Static analysis / linter for shell scripts
 brew install 'shfmt'                    # Shell script formatter
 brew install 'sl'                       # Steam Locomotive animation
@@ -50,6 +63,7 @@ brew install 'toilet'                   # Generate coloured ASCII banners (exten
 brew install 'tree'                     # Display directory structure as a tree
 brew install 'wget'                     # Download files from the web via CLI
 brew install 'yarn'                     # Fast, reliable npm-compatible package manager
+brew install 'zoxide'                   # Smarter cd
 brew install 'zsh'                      # Zsh shell (latest version, managed by Homebrew)
 
 #############################################################
@@ -88,12 +102,16 @@ brew install --cask 'notion-calendar'
 brew install --cask 'onyx'
 brew install --cask 'opencode-desktop'
 brew install --cask 'openvpn-connect'
+brew install --cask 'stablyai/orca/orca'
+brew install --cask 'arrows78/pillbox/pillbox'
 brew install --cask 'postman'
 brew install --cask 'raycast'
 brew install --cask 'rectangle'
 brew install --cask 'rocket'
 brew install --cask 'shottr'
+brew install --cask 'arrows78/shrinkbox/shrinkbox'
 brew install --cask 'slack'
+brew install --cask 'arrows78/snapix/snapix'
 brew install --cask 'spotify'
 brew install --cask 'stats'
 brew install --cask 'sublime-merge'

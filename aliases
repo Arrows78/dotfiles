@@ -9,8 +9,8 @@ alias hide="defaults write com.apple.finder AppleShowAllFiles -bool false && kil
 # Print each PATH entry on a separate line
 alias path='echo -e ${PATH//:/\\n}'
 
-alias l='ls -lhF'
-alias la='ls -lahF'
+alias l="ls -lhF"
+alias la="ls -lahF"
 
 alias ..="cd .."
 alias ...="cd ../.."

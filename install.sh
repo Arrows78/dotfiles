@@ -71,9 +71,14 @@ symlink() {
 
   mkdir -p "$(dirname "$link")"
 
+  if [ -L "$link" ] && [ "$(readlink "$link")" = "$file" ]; then
+    return
+  fi
+
+  # Missing or broken link: (re)create it
   if [ ! -e "$link" ]; then
     info "Symlinking your new file $(highlight "$link")"
-    ln -s "$file" "$link"
+    ln -sfn "$file" "$link"
   fi
 }
 

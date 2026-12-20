@@ -48,7 +48,18 @@
 
 [pull]
   rebase = true
-  ff = only
+
+[rebase]
+  autoStash = true
+
+[fetch]
+  prune = true
+
+[rerere]
+  enabled = true
+
+[diff]
+  algorithm = histogram
 
 [push]
   default = current
@@ -57,7 +68,7 @@
 [user]
   email = thomas.jost78@gmail.com
   name = Thomas Jost
-  signingkey = /Users/thomasjost/.ssh/id_ed25519.pub
+  signingkey = ~/.ssh/id_ed25519.pub
 
 [gpg]
   format = ssh

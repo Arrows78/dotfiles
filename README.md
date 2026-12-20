@@ -119,7 +119,7 @@ Here's a quick look at the files included in this repository:
 
 - `├── 📁 .githooks`: Custom Git hooks for automation
   - `├── 📄 commit-msg`: Validates commit messages against the [Conventional Commits](https://www.conventionalcommits.org) spec
-  - `└── 📄 pre-commit`: Regenerates `Brewfile` automatically when `brew.sh` is staged for commit
+  - `└── 📄 pre-commit`: Scans staged changes for secrets (gitleaks), checks shell syntax and regenerates `Brewfile` automatically when `brew.sh` is staged for commit
 - `└── 📁 apps/`: Application-specific configuration files
   - `├── 📁 raycast/`: Raycast configuration file backups
   - `└── 📁 sublime-text/`: Sublime Text configuration files
@@ -138,6 +138,15 @@ Here's a quick look at the files included in this repository:
 - `├── 📄 install.sh`: Main installation script to symlink dotfiles to the home directory
 - `├── 📄 vimrc`: Configuration file for Vim editor
 - `└── 📄 zshrc`: Zsh shell configuration file
+
+## 🔒 Private and work-specific config
+
+Nothing private is versioned. These files are kept out of the repository:
+
+- `~/.zshrc.secrets`: tokens and secrets, loaded by `zshrc` if it exists
+- `ssh/sshconfig-pro` (gitignored): internal SSH hosts, linked to `~/.ssh/config-pro`
+
+The `pre-commit` hook scans staged changes with [gitleaks](https://github.com/gitleaks/gitleaks) to prevent committing a secret.
 
 ## 👥 Contributing
 
